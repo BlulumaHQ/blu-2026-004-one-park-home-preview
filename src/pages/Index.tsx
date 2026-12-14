@@ -10,6 +10,7 @@ import teamAcai from "@/assets/team_acai.png";
 import teamItc from "@/assets/team_itc.png";
 import teamGs from "@/assets/team_gs.png";
 import NowSellingCTA from "@/components/NowSellingCTA";
+import HomeHero from "@/components/HomeHero";
 
 const featureCards = [
   {
@@ -44,32 +45,7 @@ const partners = [
 const Index = () => {
   return (
     <>
-      {/* Hero */}
-      <section className="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${heroImg})` }}
-        />
-        <div className="absolute inset-0 bg-section-dark/50" />
-        <div className="relative z-10 text-center px-6 max-w-4xl">
-          <p className="text-xs md:text-sm tracking-[0.4em] uppercase text-secondary-foreground/70 font-body mb-6">
-            The One Community That Has it All
-          </p>
-          <h1 className="font-heading text-5xl md:text-7xl lg:text-8xl font-light text-secondary-foreground leading-tight">
-            You Will<br />Flourish Here
-          </h1>
-          <p className="mt-6 text-secondary-foreground/70 text-sm md:text-base max-w-xl mx-auto tracking-wider">
-            1, 2 & 3 Bedroom Move-in Ready Homes in Central Richmond
-          </p>
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-3 mt-10 bg-gold text-primary-foreground px-10 py-4 text-xs tracking-[0.2em] uppercase font-body hover:bg-gold/90 transition-colors"
-          >
-            Register Now
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </section>
+      <HomeHero />
 
       {/* Sticky Nav Bar (following MaisonCo reference) */}
       <section className="bg-card border-b border-border">
