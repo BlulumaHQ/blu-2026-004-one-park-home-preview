@@ -6,10 +6,12 @@ import aerialImg from "@/assets/homepage_hero.jpg";
 import livingImg from "@/assets/homepage_interiors.jpg";
 import loungeImg from "@/assets/amenities_07.jpg";
 
-// Hero 工廠 — H01 Flow Field. The fixed navy header (~72px / md ~80px) sits over the hero,
-// so the hero box includes it: mobile content area = min(560px, 100svh − header − 120px).
+// Hero 工廠 — H01 Flow Field. The fixed navy header (72px / md 80px) sits over the hero,
+// so the hero box = header + per-device target (Hero round 2 sizes):
+// phone 72 + max(440, min(560, 100svh − 192)); tablet 80 + min(70svh, 640);
+// laptop/desktop 80 + min(80svh, 750), capped at 100svh − 64 so the next section peeks, never under 540.
 const HERO_H =
-  "h-[max(520px,min(640px,calc(100svh-120px)))] md:h-[min(74svh,700px)] lg:h-[max(540px,min(80svh,750px,calc(100svh-120px)))]";
+  "h-[max(512px,min(632px,calc(100svh-120px)))] md:h-[calc(min(70svh,640px)+80px)] lg:h-[max(540px,min(calc(80svh+80px),830px,calc(100svh-64px)))]";
 
 const NAVY = "#262c37";
 const GOLD = "#c49e55";
