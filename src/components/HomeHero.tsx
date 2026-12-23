@@ -2,11 +2,14 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { HeroStage, type HeroSlide } from "@/components/hero-stage";
+import { LensSlide } from "@/components/hero-lens";
 import aerialImg from "@/assets/homepage_hero.jpg";
+import parkImg from "@/assets/onepark_amenities_02.jpg";
+import insideImg from "@/assets/interiors_02.jpg";
 import livingImg from "@/assets/homepage_interiors.jpg";
 import loungeImg from "@/assets/amenities_07.jpg";
 
-// Hero 工廠 — H01 Flow Field. The fixed navy header (72px / md 80px) sits over the hero,
+// Hero 工廠 — "Look inside": photo of the towers, the logo ring is a lens into the homes. The fixed navy header (72px / md 80px) sits over the hero,
 // so the hero box = header + per-device target (Hero round 2 sizes):
 // phone 72 + max(440, min(560, 100svh − 192)); tablet 80 + min(70svh, 640);
 // laptop/desktop 80 + min(80svh, 750), capped at 100svh − 64 so the next section peeks, never under 540.
@@ -32,7 +35,7 @@ function Copy({ eyebrow, title, body, main = false, primary, secondary }: CopyPr
   return (
     <div className="container mx-auto flex h-full flex-col justify-end px-6 pb-20 pt-24 md:justify-center md:pb-12 md:pt-28">
       <div className="max-w-[640px]">
-        <p data-hero-in className="mb-5 font-body text-[11px] uppercase tracking-[0.24em] md:text-xs md:tracking-[0.4em]" style={{ color: GOLD_LIGHT }}>
+        <p data-hero-in className={`mb-5 font-body text-[11px] uppercase tracking-[0.24em] md:text-xs md:tracking-[0.4em] ${main ? "max-lg:hidden" : ""}`} style={{ color: GOLD_LIGHT }}>
           {eyebrow}
         </p>
         <H data-hero-title className="font-heading text-[clamp(42px,6vw,88px)] font-light leading-[1.02] text-[#f8f6f1]">
@@ -68,7 +71,8 @@ function Copy({ eyebrow, title, body, main = false, primary, secondary }: CopyPr
 
 const SLIDES: HeroSlide[] = [
   {
-    kind: "designed", canvas: "flow", reveal: "fade", textFx: "lines",
+    kind: "designed", canvas: "none", reveal: "fade", textFx: "lines",
+    bg: <LensSlide outside={aerialImg} inside={insideImg} alt="One Park towers around the landscaped courtyard, with a view into one of the homes" />,
     content: (
       <Copy
         main
@@ -81,7 +85,7 @@ const SLIDES: HeroSlide[] = [
     ),
   },
   {
-    kind: "photo", src: aerialImg, alt: "One Park towers around the landscaped courtyard and playground", reveal: "shutters", textFx: "chars",
+    kind: "photo", src: parkImg, alt: "Landscaped garden and pond in the One Park courtyard", reveal: "shutters", textFx: "chars",
     content: (
       <Copy
         eyebrow="01 · The Community"
